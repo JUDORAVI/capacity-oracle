@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: capacity-oracle
+  namespace: capacity-oracle
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: capacity-oracle.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: capacity-oracle
+                port:
+                  name: http
+  tls:
+    - hosts: [capacity-oracle.example.com]
+      secretName: capacity-oracle-tls

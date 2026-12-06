@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: capacity-oracle
+  namespace: capacity-oracle
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: capacity-oracle
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
