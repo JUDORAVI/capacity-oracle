@@ -1,3 +1,3 @@
-module github.com/JUDORAVI/sre-capacity-oracle
+module github.com/JUDORAVI/capacity-oracle
 
 go 1.22

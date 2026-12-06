@@ -19,7 +19,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: deploy-sre-capacity-oracle-${{ inputs.target || 'ecs' }}
+  group: deploy-capacity-oracle-${{ inputs.target || 'ecs' }}
   cancel-in-progress: false
 
 env:

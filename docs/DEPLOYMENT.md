@@ -6,7 +6,7 @@ The image is built once, pushed to **GHCR**, then rolled out to **ECS Fargate** 
 
 ## Required GitHub configuration
 
-Go to **Settings → Secrets and variables → Actions** for `JUDORAVI/sre-capacity-oracle`.
+Go to **Settings → Secrets and variables → Actions** for `JUDORAVI/capacity-oracle`.
 
 ### Secrets
 
@@ -36,17 +36,17 @@ registry secret.
 ## Configure with the GitHub CLI
 
 ```bash
-gh secret set AWS_ROLE_ARN --repo JUDORAVI/sre-capacity-oracle \
+gh secret set AWS_ROLE_ARN --repo JUDORAVI/capacity-oracle \
   --body "arn:aws:iam::<ACCOUNT_ID>:role/github-actions-capacity-oracle"
 
-gh variable set AWS_REGION --repo JUDORAVI/sre-capacity-oracle --body "us-east-1"
-gh variable set ECS_CLUSTER --repo JUDORAVI/sre-capacity-oracle --body "capacity-oracle-dev"
-gh variable set ECS_SERVICE --repo JUDORAVI/sre-capacity-oracle --body "capacity-oracle-dev"
-gh variable set ECS_TASK_DEFINITION --repo JUDORAVI/sre-capacity-oracle --body "capacity-oracle-dev"
-gh variable set ECS_CONTAINER_NAME --repo JUDORAVI/sre-capacity-oracle --body "capacity-oracle"
-gh variable set EKS_CLUSTER_NAME --repo JUDORAVI/sre-capacity-oracle --body "capacity-oracle-dev"
-gh variable set K8S_NAMESPACE --repo JUDORAVI/sre-capacity-oracle --body "capacity-oracle"
-gh variable set K8S_DEPLOYMENT --repo JUDORAVI/sre-capacity-oracle --body "capacity-oracle"
+gh variable set AWS_REGION --repo JUDORAVI/capacity-oracle --body "us-east-1"
+gh variable set ECS_CLUSTER --repo JUDORAVI/capacity-oracle --body "capacity-oracle-dev"
+gh variable set ECS_SERVICE --repo JUDORAVI/capacity-oracle --body "capacity-oracle-dev"
+gh variable set ECS_TASK_DEFINITION --repo JUDORAVI/capacity-oracle --body "capacity-oracle-dev"
+gh variable set ECS_CONTAINER_NAME --repo JUDORAVI/capacity-oracle --body "capacity-oracle"
+gh variable set EKS_CLUSTER_NAME --repo JUDORAVI/capacity-oracle --body "capacity-oracle-dev"
+gh variable set K8S_NAMESPACE --repo JUDORAVI/capacity-oracle --body "capacity-oracle"
+gh variable set K8S_DEPLOYMENT --repo JUDORAVI/capacity-oracle --body "capacity-oracle"
 ```
 
 ## AWS OIDC role
@@ -67,14 +67,14 @@ gh variable set K8S_DEPLOYMENT --repo JUDORAVI/sre-capacity-oracle --body "capac
      cluster RBAC expects for the mapped IAM principal.
 4. Set `AWS_ROLE_ARN` to the role ARN.
 
-The reusable Terraform for this lives in the `sre-toolbox` repo under
+The reusable Terraform for this lives in the `toolbox` repo under
 `terraform/github-oidc/`.
 
 ## Run a deployment
 
 ```bash
-gh workflow run deploy.yml --repo JUDORAVI/sre-capacity-oracle -f target=ecs
-gh workflow run deploy.yml --repo JUDORAVI/sre-capacity-oracle -f target=eks
+gh workflow run deploy.yml --repo JUDORAVI/capacity-oracle -f target=ecs
+gh workflow run deploy.yml --repo JUDORAVI/capacity-oracle -f target=eks
 ```
 
 Or locally:
@@ -86,7 +86,7 @@ ECS_CLUSTER=capacity-oracle-dev \
 ECS_SERVICE=capacity-oracle-dev \
 ECS_TASK_DEFINITION=capacity-oracle-dev \
 ECS_CONTAINER_NAME=capacity-oracle \
-IMAGE=ghcr.io/JUDORAVI/sre-capacity-oracle:latest \
+IMAGE=ghcr.io/JUDORAVI/capacity-oracle:latest \
 ./scripts/deploy-ecs.sh
 
 # EKS
@@ -94,7 +94,7 @@ AWS_REGION=us-east-1 \
 EKS_CLUSTER_NAME=capacity-oracle-dev \
 K8S_NAMESPACE=capacity-oracle \
 K8S_DEPLOYMENT=capacity-oracle \
-IMAGE=ghcr.io/JUDORAVI/sre-capacity-oracle:latest \
+IMAGE=ghcr.io/JUDORAVI/capacity-oracle:latest \
 ./scripts/deploy-eks.sh
 ```
 

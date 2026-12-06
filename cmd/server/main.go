@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/JUDORAVI/sre-capacity-oracle/internal/app"
+	"github.com/JUDORAVI/capacity-oracle/internal/app"
 )
 
 func main() {
